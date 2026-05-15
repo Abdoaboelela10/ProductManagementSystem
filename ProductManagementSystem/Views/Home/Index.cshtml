@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="hero-section">
+
+    <div class="hero-content">
+
+        <span class="hero-badge">
+            Welcome Back
+        </span>
+
+        <h1>
+            Product Management System
+        </h1>
+
+        <p>
+            Easily manage your products, organize inventory,
+            and control product information through a modern dashboard.
+        </p>
+
+        <div class="hero-buttons">
+
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a asp-controller="Products"
+                   asp-action="Index"
+                   class="btn-main">
+                    Go To Products
+                </a>
+            }
+            else
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="btn-main">
+                    Login
+                </a>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="btn-secondary-custom">
+                    Register
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/2620/2620971.png"
+             alt="Dashboard Image">
+
+    </div>
+
+</div>

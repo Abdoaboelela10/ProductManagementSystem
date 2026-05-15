@@ -1,0 +1,140 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+    background: #f3f6fb;
+}
+
+/* Home Page Design */
+
+.hero-section {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 20px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: #e7f1ff;
+    color: #0d6efd;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-size: 58px;
+    font-weight: 800;
+    color: #1f2937;
+    line-height: 1.1;
+}
+
+.hero-content p {
+    font-size: 20px;
+    color: #6b7280;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+}
+
+.btn-main {
+    display: inline-block;
+    background: #0d6efd;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+    .btn-main:hover {
+        background: #0b5ed7;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+.btn-secondary-custom {
+    display: inline-block;
+    border: 2px solid #0d6efd;
+    color: #0d6efd;
+    padding: 12px 26px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+    .btn-secondary-custom:hover {
+        background: #0d6efd;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+.hero-image img {
+    width: 420px;
+    max-width: 100%;
+    animation: floatImage 3s ease-in-out infinite;
+}
+
+@keyframes floatImage {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-image img {
+        width: 300px;
+    }
+}
