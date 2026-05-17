@@ -1,0 +1,132 @@
+﻿@page
+@model RegisterModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5 fade-in">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-6 col-xl-5">
+
+            <div class="card shadow border-0 rounded-4">
+
+                <div class="card-body p-5">
+
+                    <div class="text-center mb-4">
+
+                        <h1 class="fw-bold">
+                            Create Account 🛍️
+                        </h1>
+
+                        <p class="text-muted">
+                            Register now and start shopping with ProductHub
+                        </p>
+
+                    </div>
+
+                    <form id="registerForm"
+                          asp-route-returnUrl="@Model.ReturnUrl"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"
+                             role="alert">
+                        </div>
+
+                        <div class="form-floating mb-3">
+
+                            <input asp-for="Input.Email"
+                                   class="form-control"
+                                   autocomplete="username"
+                                   aria-required="true"
+                                   placeholder="name@example.com" />
+
+                            <label asp-for="Input.Email">
+                                Email Address
+                            </label>
+
+                            <span asp-validation-for="Input.Email"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="form-floating mb-3">
+
+                            <input asp-for="Input.Password"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   aria-required="true"
+                                   placeholder="password" />
+
+                            <label asp-for="Input.Password">
+                                Password
+                            </label>
+
+                            <span asp-validation-for="Input.Password"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="form-floating mb-4">
+
+                            <input asp-for="Input.ConfirmPassword"
+                                   class="form-control"
+                                   autocomplete="new-password"
+                                   aria-required="true"
+                                   placeholder="password" />
+
+                            <label asp-for="Input.ConfirmPassword">
+                                Confirm Password
+                            </label>
+
+                            <span asp-validation-for="Input.ConfirmPassword"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <button id="registerSubmit"
+                                type="submit"
+                                class="btn btn-primary w-100 py-2 fw-semibold">
+
+                            Register
+
+                        </button>
+
+                        <div class="text-center mt-4">
+
+                            <p class="mb-0">
+
+                                Already have an account?
+
+                                <a asp-page="./Login"
+                                   asp-route-returnUrl="@Model.ReturnUrl">
+
+                                    Login
+
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

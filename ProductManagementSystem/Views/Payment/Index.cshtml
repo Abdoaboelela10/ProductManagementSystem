@@ -1,0 +1,169 @@
+﻿@{
+    ViewData["Title"] = "Payment";
+}
+
+<div class="container mt-5 fade-in">
+
+    <div class="row g-4">
+
+        <div class="col-md-7">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-body p-5">
+
+                    <h2 class="fw-bold mb-2">Payment Details</h2>
+                    <p class="text-muted mb-4">Complete your order using fake payment details</p>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Card Holder Name</label>
+                        <input id="cardName" class="form-control form-control-lg" placeholder="Enter card holder name" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Card Number</label>
+                        <input id="cardNumber" class="form-control form-control-lg" placeholder="1234 5678 9012 3456" maxlength="19" />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Expiry Date</label>
+                            <input id="expiryDate" class="form-control form-control-lg" placeholder="MM/YY" maxlength="5" />
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-semibold">CVV</label>
+                            <input id="cvv" class="form-control form-control-lg" placeholder="123" maxlength="3" />
+                        </div>
+                    </div>
+
+                    <button id="payNowBtn" class="btn btn-primary w-100 btn-lg">
+                        Pay Now
+                    </button>
+
+                    <a asp-controller="Cart" asp-action="Index"
+                       class="btn btn-outline-secondary w-100 mt-2">
+                        Back to Cart
+                    </a>
+
+                    <div id="paymentError" class="alert alert-danger mt-4 d-none">
+                        Please complete all payment fields correctly.
+                    </div>
+
+                    <div id="paymentSuccess" class="alert alert-success mt-4 d-none">
+                        Payment completed successfully! Order placed.
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-4">Order Summary</h4>
+
+                    <div id="paymentItems"></div>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Total</span>
+                        <strong id="paymentTotal" class="text-success fs-4">$0.00</strong>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        const paymentItems = document.getElementById("paymentItems");
+        const paymentTotal = document.getElementById("paymentTotal");
+        const payNowBtn = document.getElementById("payNowBtn");
+        const paymentError = document.getElementById("paymentError");
+        const paymentSuccess = document.getElementById("paymentSuccess");
+
+        function loadPaymentSummary() {
+            const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+            paymentItems.innerHTML = "";
+
+            let total = 0;
+
+            if (cartItems.length === 0) {
+                paymentItems.innerHTML = `
+                    <p class="text-muted text-center">
+                        No items in cart
+                    </p>
+                `;
+
+                payNowBtn.disabled = true;
+                return;
+            }
+
+            cartItems.forEach(function (item) {
+                const quantity = item.quantity || 1;
+                const price = parseFloat(item.price);
+                const itemTotal = price * quantity;
+
+                total += itemTotal;
+
+                paymentItems.innerHTML += `
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="${item.image}"
+                             class="rounded-3"
+                             style="width:70px;height:70px;object-fit:cover;" />
+
+                        <div class="flex-grow-1">
+                            <h6 class="fw-bold mb-0">${item.name}</h6>
+                            <small class="text-muted">Qty: ${quantity}</small>
+                        </div>
+
+                        <strong>$${itemTotal.toFixed(2)}</strong>
+                    </div>
+                `;
+            });
+
+            paymentTotal.innerText = "$" + total.toFixed(2);
+        }
+
+        payNowBtn.addEventListener("click", function () {
+            const cardName = document.getElementById("cardName").value.trim();
+            const cardNumber = document.getElementById("cardNumber").value.trim();
+            const expiryDate = document.getElementById("expiryDate").value.trim();
+            const cvv = document.getElementById("cvv").value.trim();
+
+            if (
+                cardName === "" ||
+                cardNumber.length < 12 ||
+                expiryDate.length < 5 ||
+                cvv.length < 3
+            ) {
+                paymentError.classList.remove("d-none");
+                paymentSuccess.classList.add("d-none");
+                return;
+            }
+
+            paymentError.classList.add("d-none");
+            paymentSuccess.classList.remove("d-none");
+
+            localStorage.removeItem("cartItems");
+            localStorage.setItem("cartCount", 0);
+
+            const cartCounter = document.getElementById("cartCounter");
+            if (cartCounter) {
+                cartCounter.innerText = "Cart (0)";
+            }
+
+            setTimeout(function () {
+                window.location.href = "/Products";
+            }, 2500);
+        });
+
+        loadPaymentSummary();
+    </script>
+}

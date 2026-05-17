@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace ProductManagementSystem.Controllers
 {
-    [Authorize]
+    
     public class ProductsController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -57,12 +57,15 @@ namespace ProductManagementSystem.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> Create([Bind("Id,Name,Price,Description")] Product product)
+        public async Task<IActionResult> Create([Bind("Id,Name,Price,Description,Category,ImageUrl")] Product product)
         {
             if (ModelState.IsValid)
             {
                 _context.Add(product);
                 await _context.SaveChangesAsync();
+
+                TempData["SuccessMessage"] = "Product created successfully!";
+
                 return RedirectToAction(nameof(Index));
             }
 
@@ -92,7 +95,7 @@ namespace ProductManagementSystem.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Price,Description")] Product product)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Price,Description,Category,ImageUrl")] Product product)
         {
             if (id != product.Id)
             {

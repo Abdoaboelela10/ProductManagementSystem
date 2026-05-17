@@ -6,53 +6,67 @@
 
     <div class="hero-content">
 
-        <span class="hero-badge">
-            Welcome Back
-        </span>
+        @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+        {
+            <span class="hero-badge">Admin Panel</span>
 
-        <h1>
-            Product Management System
-        </h1>
+            <h1>Manage Your Online Store</h1>
 
-        <p>
-            Easily manage your products, organize inventory,
-            and control product information through a modern dashboard.
-        </p>
+            <p>
+                Add new products, update prices, manage descriptions,
+                and keep your store organized from one simple dashboard.
+            </p>
 
-        <div class="hero-buttons">
-
-            @if (User.Identity.IsAuthenticated)
-            {
-                <a asp-controller="Products"
-                   asp-action="Index"
-                   class="btn-main">
-                    Go To Products
+            <div class="hero-buttons">
+                <a asp-controller="Products" asp-action="Index" class="btn-main">
+                    Manage Products
                 </a>
-            }
-            else
-            {
-                <a asp-area="Identity"
-                   asp-page="/Account/Login"
-                   class="btn-main">
+            </div>
+        }
+        else if (User.Identity.IsAuthenticated)
+        {
+            <span class="hero-badge">Shop Now</span>
+
+            <h1>Discover Our Products</h1>
+
+            <p>
+                Browse available products, check prices, and view product details
+                through a clean and easy shopping experience.
+            </p>
+
+            <div class="hero-buttons">
+                <a asp-controller="Products" asp-action="Index" class="btn-main">
+                    Browse Products
+                </a>
+            </div>
+        }
+        else
+        {
+            <span class="hero-badge">Welcome</span>
+
+            <h1>Find Your Favorite Products</h1>
+
+            <p>
+                Explore a simple online product store where you can browse items,
+                view details, and enjoy a smooth shopping experience.
+            </p>
+
+            <div class="hero-buttons">
+                <a asp-area="Identity" asp-page="/Account/Login" class="btn-main">
                     Login
                 </a>
 
-                <a asp-area="Identity"
-                   asp-page="/Account/Register"
-                   class="btn-secondary-custom">
+                <a asp-area="Identity" asp-page="/Account/Register" class="btn-secondary-custom">
                     Register
                 </a>
-            }
-
-        </div>
+            </div>
+        }
 
     </div>
 
     <div class="hero-image">
-
-        <img src="https://cdn-icons-png.flaticon.com/512/2620/2620971.png"
-             alt="Dashboard Image">
-
+        <img src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png"
+             alt="Shopping Products">
     </div>
 
 </div>

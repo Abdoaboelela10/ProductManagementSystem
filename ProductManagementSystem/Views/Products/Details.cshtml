@@ -1,41 +1,204 @@
 ﻿@model ProductManagementSystem.Models.Product
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Product Details";
 }
 
-<h1>Details</h1>
+<div class="container mt-5 fade-in">
 
-<div>
-    <h4>Product</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Price)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Price)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Description)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Description)
-        </dd>
-    </dl>
-</div>
-<div>
-    @if (User.IsInRole("Admin"))
-    {
-        <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a>
-        <span> | </span>
-    }
+    <div class="card shadow border-0 rounded-4 mx-auto" style="max-width: 700px;">
 
-    <a asp-action="Index">Back to List</a>
+        <div class="card-body p-5">
+
+            <div class="mb-4">
+                <h2 class="fw-bold mb-1">
+                    Product Details
+                </h2>
+
+                <p class="text-muted">
+                    View detailed information about this product
+                </p>
+            </div>
+
+            <hr />
+
+            <div class="text-center mb-4">
+                <img src="@Model.ImageUrl"
+                     alt="Product Image"
+                     class="img-fluid rounded-4 shadow-sm"
+                     style="max-height: 350px; object-fit: cover;" />
+            </div>
+
+            <div class="mb-4">
+                <h6 class="text-muted">Product Name</h6>
+                <h4 class="fw-semibold">@Model.Name</h4>
+            </div>
+
+            <div class="mb-4">
+                <h6 class="text-muted">Category</h6>
+                <span class="badge bg-primary fs-6">
+                    @Model.Category
+                </span>
+            </div>
+
+            <div class="mb-4">
+                <h6 class="text-muted">Price</h6>
+                <h4 class="text-success fw-bold">$@Model.Price</h4>
+            </div>
+
+            <div class="mb-5">
+                <h6 class="text-muted">Description</h6>
+
+                <p class="fs-5 text-secondary">
+                    @Model.Description
+                </p>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                    Back
+                </a>
+
+                <div class="d-flex gap-2">
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit"
+                           asp-route-id="@Model.Id"
+                           class="btn btn-primary px-4">
+                            Edit Product
+                        </a>
+                    }
+                    else
+                    {
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <button id="detailsWishlistBtn"
+                                    class="btn btn-outline-danger px-4"
+                                    data-name="@Model.Name"
+                                    data-price="@Model.Price"
+                                    data-image="@Model.ImageUrl"
+                                    data-category="@Model.Category">
+                                ❤️ Wishlist
+                            </button>
+
+                            <button id="detailsCartBtn"
+                                    class="btn btn-success px-4"
+                                    data-name="@Model.Name"
+                                    data-price="@Model.Price"
+                                    data-image="@Model.ImageUrl"
+                                    data-category="@Model.Category">
+                                Add to Cart
+                            </button>
+                        }
+                        else
+                        {
+                            <a asp-area="Identity"
+                               asp-page="/Account/Login"
+                               class="btn btn-outline-danger px-4">
+                                ❤️ Wishlist
+                            </a>
+
+                            <a asp-area="Identity"
+                               asp-page="/Account/Login"
+                               class="btn btn-success px-4">
+                                Add to Cart
+                            </a>
+                        }
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
+
+@section Scripts {
+    <script>
+        const cartButton = document.getElementById("detailsCartBtn");
+
+        if (cartButton) {
+            cartButton.addEventListener("click", function () {
+
+                const product = {
+                    name: cartButton.dataset.name,
+                    price: cartButton.dataset.price,
+                    image: cartButton.dataset.image,
+                    category: cartButton.dataset.category,
+                    quantity: 1
+                };
+
+                let cartItems =
+                    JSON.parse(localStorage.getItem("cartItems")) || [];
+
+                const existingProduct = cartItems.find(function (item) {
+                    return item.name === product.name;
+                });
+
+                if (existingProduct) {
+                    existingProduct.quantity = (existingProduct.quantity || 1) + 1;
+                } else {
+                    product.quantity = 1;
+                    cartItems.push(product);
+                }
+
+                localStorage.setItem(
+                    "cartItems",
+                    JSON.stringify(cartItems)
+                );
+
+                addToCart();
+
+                const alertBox = document.createElement("div");
+
+                alertBox.innerText = "Product added to cart successfully!";
+                alertBox.className = "alert alert-success";
+
+                alertBox.style.position = "fixed";
+                alertBox.style.top = "20px";
+                alertBox.style.right = "20px";
+                alertBox.style.zIndex = "9999";
+
+                document.body.appendChild(alertBox);
+
+                setTimeout(() => {
+                    alertBox.remove();
+                }, 3000);
+            });
+        }
+    </script>
+    <script>
+        const wishlistButton = document.getElementById("detailsWishlistBtn");
+
+        if (wishlistButton) {
+            wishlistButton.addEventListener("click", function () {
+                const product = {
+                    name: wishlistButton.dataset.name,
+                    price: wishlistButton.dataset.price,
+                    image: wishlistButton.dataset.image,
+                    category: wishlistButton.dataset.category
+                };
+
+                let wishlistItems =
+                    JSON.parse(localStorage.getItem("wishlistItems")) || [];
+
+                const exists = wishlistItems.find(function (item) {
+                    return item.name === product.name;
+                });
+
+                if (!exists) {
+                    wishlistItems.push(product);
+                    localStorage.setItem("wishlistItems", JSON.stringify(wishlistItems));
+                    wishlistButton.innerText = "💖 Added";
+                } else {
+                    alert("Product already in wishlist!");
+                }
+            });
+        }
+    </script>
+}
